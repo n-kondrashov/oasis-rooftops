@@ -1,6 +1,6 @@
 const root = self.registration.scope;
 const prefix = "oasis-rooftops:" + root + ":";
-const cacheName = prefix + "727af28c7bae0401";
+const cacheName = prefix + "50e7d014406ae5bb";
 const files = [
   "./",
   "./manifest.webmanifest",
@@ -43,7 +43,11 @@ self.addEventListener("fetch", (event) => {
   event.respondWith(
     (async () => {
       try {
-        const response = await fetch(request);
+        // Revalidate the game HTML on launch, including Home Screen launches.
+        const response =
+          key === root
+            ? await fetch(request, { cache: "no-cache" })
+            : await fetch(request);
         if (response.ok || response.status < 500) return response;
         return (await caches.match(key, { cacheName })) || response;
       } catch (error) {

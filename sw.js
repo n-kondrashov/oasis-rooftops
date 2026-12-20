@@ -1,6 +1,6 @@
 const root = self.registration.scope;
 const prefix = "oasis-rooftops:" + root + ":";
-const cacheName = prefix + "78233428133a49e5";
+const cacheName = prefix + "727af28c7bae0401";
 const files = [
   "./",
   "./manifest.webmanifest",
